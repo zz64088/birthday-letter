@@ -174,11 +174,19 @@ h2{
 .title .ch:nth-child(4){transition-delay:.36s}
 
 .title-rule{
+  position:relative;
   width:0;height:1px;background:linear-gradient(90deg,var(--gold),rgba(166,124,70,.05));
   margin:clamp(26px,4vw,40px) 0 clamp(22px,3.4vw,30px);
   transition:width 1.4s var(--ease) .5s;
 }
+.title-rule::after{
+  content:"";position:absolute;right:0;top:-3px;width:7px;height:7px;
+  border-right:1px solid var(--gold);border-top:1px solid var(--gold);
+  transform:rotate(45deg);opacity:0;
+  transition:opacity .9s var(--ease) 1.5s;
+}
 .loaded .title-rule{width:min(280px,58%)}
+.loaded .title-rule::after{opacity:.85}
 
 .cover-sub{
   font-size:clamp(17px,1.6vw,21px);color:var(--ink);letter-spacing:.05em;
@@ -450,6 +458,174 @@ h2{
 }
 
 /* ============================================================
+   叁 · 射日（后羿）
+   ============================================================ */
+.archery{
+  position:relative;overflow:hidden;
+  padding:clamp(76px,12vh,132px) 0;
+  background:
+    radial-gradient(90% 72% at 82% 44%, rgba(224,164,84,.20) 0%, rgba(23,19,14,0) 62%),
+    linear-gradient(180deg,#1B1611 0%,#12100C 54%,#1B1611 100%);
+  color:#F1E7D6;
+  border-top:1px solid rgba(201,160,99,.20);
+  border-bottom:1px solid rgba(201,160,99,.20);
+}
+.archery .wrap{
+  display:grid;grid-template-columns:1fr;gap:clamp(46px,6vw,72px);
+  align-items:center;
+}
+.archery .sec-label{color:var(--gold-2)}
+.archery .sec-label::after{background:linear-gradient(90deg,var(--gold-2),rgba(201,160,99,0))}
+.archery .sec-label b{color:var(--gold-2)}
+.archery h2{
+  color:#F7EDDB;font-size:clamp(25px,3.4vw,41px);line-height:1.52;letter-spacing:.04em;
+}
+.archery .lead{
+  margin-top:clamp(18px,2.4vw,26px);max-width:23em;
+  font-size:clamp(14.6px,1.12vw,16.4px);line-height:2.12;
+  color:rgba(241,231,214,.72);letter-spacing:.02em;
+}
+
+.bow-btn{
+  margin-top:clamp(30px,4vw,44px);
+  display:inline-flex;align-items:center;gap:16px;
+  font-family:var(--sans);font-size:13px;letter-spacing:.34em;text-indent:.34em;
+  color:#F7EDDB;background:transparent;
+  border:1px solid rgba(201,160,99,.55);
+  padding:16px 30px 16px 34px;cursor:pointer;
+  transition:background .5s var(--ease),border-color .5s var(--ease),opacity .5s var(--ease);
+}
+.bow-btn:hover{background:rgba(201,160,99,.14);border-color:var(--gold-2)}
+.bow-btn:focus-visible{outline:1px dashed var(--gold-2);outline-offset:6px}
+.bow-btn .tip{
+  width:0;height:1px;background:var(--gold-2);position:relative;
+  transition:width .5s var(--ease);
+}
+.bow-btn:hover .tip{width:18px}
+.bow-btn .tip::after{
+  content:"";position:absolute;right:0;top:-2.5px;width:6px;height:6px;
+  border-right:1px solid var(--gold-2);border-top:1px solid var(--gold-2);transform:rotate(45deg);
+}
+.shot .bow-btn,.shooting .bow-btn{opacity:.42;pointer-events:none}
+
+.archery-hint{
+  margin-top:15px;font-family:var(--sans);font-size:11.5px;letter-spacing:.2em;
+  color:rgba(241,231,214,.40);
+}
+.archery-result{
+  margin-top:clamp(20px,3vw,30px);font-size:clamp(17px,1.7vw,22px);letter-spacing:.08em;
+  color:var(--gold-2);opacity:0;transform:translateY(10px);
+  transition:opacity 1.1s var(--ease) .25s,transform 1.1s var(--ease) .25s;
+}
+.shot .archery-result{opacity:1;transform:none}
+.archery-result small{
+  display:block;margin-top:12px;font-family:var(--sans);font-size:12px;
+  letter-spacing:.2em;color:rgba(241,231,214,.5);
+}
+
+/* 日相场景 */
+.sun-scene{
+  --s:clamp(98px,15vw,172px);
+  position:relative;justify-self:center;
+  width:min(100%,520px);aspect-ratio:1/1;
+}
+.sun-main{
+  position:absolute;left:50%;top:52%;width:var(--s);height:var(--s);
+  margin-left:calc(var(--s) / -2);margin-top:calc(var(--s) / -2);
+  border-radius:50%;
+  background:radial-gradient(circle at 38% 34%,#FFF7DE 0%,#FFD89A 34%,#E8A85C 66%,#B9722E 100%);
+  box-shadow:0 0 60px 18px rgba(230,160,80,.26),0 0 140px 50px rgba(200,120,50,.14);
+  animation:breathe 7s ease-in-out infinite;
+  transition:transform .9s var(--ease),box-shadow .9s var(--ease);
+}
+@keyframes breathe{
+  0%,100%{transform:scale(1);box-shadow:0 0 60px 18px rgba(230,160,80,.26),0 0 140px 50px rgba(200,120,50,.14)}
+  50%{transform:scale(1.035);box-shadow:0 0 78px 24px rgba(230,160,80,.34),0 0 172px 64px rgba(200,120,50,.2)}
+}
+.sun-main .corona{
+  position:absolute;inset:-42%;border-radius:50%;
+  background:conic-gradient(from 0deg,
+     rgba(255,214,150,.26), rgba(255,214,150,0) 12%,
+     rgba(255,214,150,.20) 28%, rgba(255,214,150,0) 44%,
+     rgba(255,214,150,.24) 58%, rgba(255,214,150,0) 74%,
+     rgba(255,214,150,.22) 88%, rgba(255,214,150,.26) 100%);
+  filter:blur(16px);opacity:.75;
+  animation:spin 46s linear infinite;will-change:transform;
+}
+.struck .sun-main{
+  transform:scale(1.075);
+  box-shadow:0 0 120px 42px rgba(255,190,110,.5),0 0 230px 96px rgba(220,140,60,.28);
+}
+
+.suns{position:absolute;inset:0}
+.suns i{
+  position:absolute;border-radius:50%;
+  width:var(--w);height:var(--w);left:var(--x);top:var(--y);opacity:var(--o);
+  background:radial-gradient(circle at 40% 36%, #FFF8E4 0%, #FFD79A 32%, rgba(232,160,84,.55) 60%, rgba(232,160,84,0) 78%);
+  box-shadow:0 0 14px 4px rgba(255,180,100,.26);
+  animation:floatSun var(--dur,16s) ease-in-out infinite alternate;
+  animation-delay:var(--dl,0s);
+  transition:opacity 1.4s var(--ease),transform 1.4s var(--ease),filter 1.4s var(--ease),box-shadow 1.4s var(--ease);
+}
+@keyframes floatSun{from{transform:translate3d(0,0,0)}to{transform:translate3d(3px,-9px,0)}}
+.shot .suns i{opacity:.05;transform:translate3d(0,12px,0);filter:blur(2px)}
+
+.arrow{
+  position:absolute;left:0;top:58%;width:clamp(88px,22%,132px);height:auto;
+  opacity:0;pointer-events:none;transform-origin:0 50%;
+}
+.arrow line{stroke:#EAC68B;stroke-width:1.6;stroke-linecap:round}
+.arrow path{fill:#EAC68B}
+.arrow.loose{opacity:1}
+
+.hit-ring{
+  position:absolute;left:50%;top:52%;width:var(--s);height:var(--s);
+  margin-left:calc(var(--s) / -2);margin-top:calc(var(--s) / -2);
+  border-radius:50%;border:1px solid rgba(255,214,150,.8);
+  opacity:0;pointer-events:none;
+}
+.shot .hit-ring{animation:ringOut 1.3s var(--ease) forwards}
+@keyframes ringOut{
+  0%{opacity:.9;transform:scale(.65)}
+  100%{opacity:0;transform:scale(2.15)}
+}
+.spark{
+  position:absolute;width:4px;height:4px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,#FFF4D4,rgba(255,200,130,0));
+  will-change:transform,opacity;
+}
+
+@media (min-width:900px){
+  .archery .wrap{grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:clamp(40px,5vw,80px)}
+}
+@media (max-width:899px){
+  .suns i{width:calc(var(--w) * .68);height:calc(var(--w) * .68)}
+  .sun-scene{width:min(100%,360px)}
+}
+
+/* 日晷细环（封面） */
+.sundial{
+  position:absolute;inset:-13%;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,
+    rgba(150,108,60,.85) 0deg 1deg, rgba(0,0,0,0) 1deg 15deg);
+  -webkit-mask:radial-gradient(circle closest-side, rgba(0,0,0,0) 0 85%, #000 88% 97%, rgba(0,0,0,0) 99%);
+  mask:radial-gradient(circle closest-side, rgba(0,0,0,0) 0 85%, #000 88% 97%, rgba(0,0,0,0) 99%);
+  animation:spin 150s linear infinite;opacity:0;
+  transition:opacity 1.2s var(--ease) .5s;pointer-events:none;
+}
+.loaded .sundial{opacity:.5}
+
+/* 鼠标暖光 */
+.cursor-glow{
+  position:fixed;left:0;top:0;width:520px;height:520px;border-radius:50%;
+  pointer-events:none;z-index:45;opacity:0;
+  background:radial-gradient(circle,rgba(255,204,140,.15) 0%,rgba(255,204,140,0) 62%);
+  transition:opacity 1s var(--ease);will-change:transform;
+}
+.cursor-glow.on{opacity:1}
+@media (hover:none),(pointer:coarse){.cursor-glow{display:none}}
+
+/* ============================================================
    落款
    ============================================================ */
 .sign-sec{text-align:center;padding-bottom:clamp(60px,9vh,110px)}
@@ -527,12 +703,14 @@ h2{
 
 <div id="room" aria-hidden="true"></div>
 <div class="motes" id="motes" aria-hidden="true"></div>
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
 <div class="progress" aria-hidden="true"><i id="progBar"></i></div>
 
 <nav class="rail" aria-label="页面目录">
   <ul>
     <li><a href="#today"><span class="dot"></span><span class="lbl">今天</span></a></li>
     <li><a href="#wishes"><span class="dot"></span><span class="lbl">祝愿</span></a></li>
+    <li><a href="#archery"><span class="dot"></span><span class="lbl">射日</span></a></li>
     <li><a href="#letter"><span class="dot"></span><span class="lbl">书信</span></a></li>
     <li><a href="#lamp"><span class="dot"></span><span class="lbl">一盏灯</span></a></li>
   </ul>
@@ -553,6 +731,7 @@ h2{
     </div>
 
     <figure class="cover-figure">
+      <span class="sundial" aria-hidden="true"></span>
       <span class="halo2" aria-hidden="true"></span>
       <span class="halo" aria-hidden="true"></span>
       <div class="portrait">
@@ -621,12 +800,48 @@ h2{
   </div>
 </section>
 
-<!-- ================= 叁 · 一封信 ================= -->
+<!-- ================= 叁 · 射日 ================= -->
+<section class="archery" id="archery" data-sec>
+  <div class="wrap">
+    <div class="archery-copy">
+      <p class="sec-label rv"><b>叁</b> 射 日</p>
+      <h2 class="rv">你喜欢的后羿，<br />射落了九个太阳。</h2>
+      <p class="lead rv">传说里，他只留一轮照人间。<br />今天这一轮，替他留给你。</p>
+      <button class="bow-btn rv" id="bowBtn" type="button">
+        <span>拉 弓</span><i class="tip" aria-hidden="true"></i>
+      </button>
+      <p class="archery-hint rv">轻触「拉弓」，替我射一箭</p>
+      <p class="archery-result">九日已落 · 这一轮归你<small>愿你手稳、眼准、心不急</small></p>
+    </div>
+
+    <div class="sun-scene rv" id="sunScene">
+      <div class="suns" aria-hidden="true">
+        <i style="--x:3%;--y:60%;--w:12px;--o:.40;--dur:17s;--dl:-1s"></i>
+        <i style="--x:9%;--y:43%;--w:16px;--o:.50;--dur:19s;--dl:-4s"></i>
+        <i style="--x:16%;--y:28%;--w:20px;--o:.58;--dur:16s;--dl:-2s"></i>
+        <i style="--x:26%;--y:16%;--w:22px;--o:.64;--dur:21s;--dl:-6s"></i>
+        <i style="--x:39%;--y:9%;--w:24px;--o:.68;--dur:18s;--dl:-3s"></i>
+        <i style="--x:54%;--y:7%;--w:22px;--o:.62;--dur:20s;--dl:-7s"></i>
+        <i style="--x:68%;--y:12%;--w:19px;--o:.56;--dur:17s;--dl:-5s"></i>
+        <i style="--x:80%;--y:24%;--w:15px;--o:.46;--dur:19s;--dl:-8s"></i>
+        <i style="--x:90%;--y:41%;--w:12px;--o:.40;--dur:16s;--dl:-2s"></i>
+      </div>
+      <div class="sun-main" id="sunMain" aria-hidden="true"><span class="corona"></span></div>
+      <span class="hit-ring" aria-hidden="true"></span>
+      <svg class="arrow" id="arrow" viewBox="0 0 132 14" aria-hidden="true">
+        <line x1="2" y1="7" x2="112" y2="7"></line>
+        <path d="M112 2 L128 7 L112 12 Z"></path>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 肆 · 一封信 ================= -->
 <section class="sec letter" id="letter" data-sec>
   <div class="wrap">
     <div class="letter-grid">
       <div class="aside">
-        <p class="sec-label rv"><b>叁</b> 一封信</p>
+        <p class="sec-label rv"><b>肆</b> 一封信</p>
         <h2 class="rv">见字如面。</h2>
         <div class="letter-meta rv">
           <span>写于 <em>二〇二六年十二月十二日</em></span>
@@ -639,6 +854,7 @@ h2{
         <p>有些人的好，不在话里，在事上。这些年你替多少人挡过风、圆过场，自己大概都记不清了。我记得。</p>
         <p>这一年，你或许也有过深夜还亮着灯的时分。那些没跟人说的难处，那些自己咽下去的话，都算数，也都会过去。</p>
         <p>我不祝你一帆风顺——风浪总会来。我祝你起风的时候，身边有人替你扶一把；下雨的时候，记得自己也有伞。</p>
+        <p>你喜欢后羿，我倒觉得你更像他手里那张弓——平时不响，拉满的时候，谁都得让一让。</p>
         <p>新的一岁，愿你把日子过成自己喜欢的样子：桌上有一杯热茶，窗外有一点光，心里有一个不必着急的明天。</p>
         <p class="sign">祝你平安，也祝你快乐。</p>
         <p class="date noindent">二〇二六 · 十二 · 十二</p>
@@ -647,10 +863,10 @@ h2{
   </div>
 </section>
 
-<!-- ================= 肆 · 一盏灯 ================= -->
+<!-- ================= 伍 · 一盏灯 ================= -->
 <section class="sec lamp-sec" id="lamp" data-sec>
   <div class="wrap">
-    <p class="sec-label rv"><b>肆</b> 一盏灯</p>
+    <p class="sec-label rv"><b>伍</b> 一盏灯</p>
     <h2 class="rv">吹蜡烛之前</h2>
 
     <button class="candle-stage rv" id="candle" type="button" aria-label="点亮生日蜡烛">
@@ -819,6 +1035,114 @@ h2{
     candle.addEventListener('keydown', function(e){
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); lightUp(); }
     });
+  }
+
+  /* ---------- 叁 · 射日 ---------- */
+  var archery = doc.getElementById('archery');
+  var bowBtn = doc.getElementById('bowBtn');
+  var scene = doc.getElementById('sunScene');
+  var sunMain = doc.getElementById('sunMain');
+  var arrowEl = doc.getElementById('arrow');
+  var shotDone = false;
+
+  function spawnSparks(){
+    if (!scene || !sunMain || reduce) return;
+    var r = scene.getBoundingClientRect();
+    var s = sunMain.getBoundingClientRect();
+    var cx = s.left - r.left + s.width / 2;
+    var cy = s.top - r.top + s.height / 2;
+    for (var i = 0; i < 18; i++) {
+      (function(){
+        var sp = doc.createElement('span');
+        sp.className = 'spark';
+        sp.style.left = cx + 'px';
+        sp.style.top = cy + 'px';
+        scene.appendChild(sp);
+        var ang = Math.random() * Math.PI * 2;
+        var dist = 55 + Math.random() * 135;
+        var x = Math.cos(ang) * dist;
+        var y = Math.sin(ang) * dist;
+        sp.animate([
+          { transform: 'translate(-50%,-50%) scale(1)', opacity: 1 },
+          { transform: 'translate(calc(-50% + ' + x + 'px), calc(-50% + ' + y + 'px)) scale(.2)', opacity: 0 }
+        ], { duration: 900 + Math.random() * 620, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'forwards' });
+        setTimeout(function(){ if (sp.parentNode) sp.parentNode.removeChild(sp); }, 1750);
+      })();
+    }
+  }
+
+  function fire(){
+    if (shotDone || !archery) return;
+    shotDone = true;
+    archery.classList.add('shooting');
+    var lab = bowBtn ? bowBtn.querySelector('span') : null;
+    if (lab) lab.textContent = '箭 已 出 弦';
+
+    if (reduce || !arrowEl || !sunMain) {
+      archery.classList.add('struck');
+      setTimeout(function(){ archery.classList.add('shot'); }, 240);
+      return;
+    }
+
+    var ar = arrowEl.getBoundingClientRect();
+    var sr = sunMain.getBoundingClientRect();
+    var dx = (sr.left + sr.width * 0.2) - ar.left;
+    var dy = (sr.top + sr.height * 0.5) - (ar.top + ar.height * 0.5);
+
+    arrowEl.classList.add('loose');
+    arrowEl.animate([
+      { transform: 'translate3d(0,0,0)', opacity: 0 },
+      { transform: 'translate3d(' + (dx * 0.12) + 'px,' + (dy * 0.1) + 'px,0)', opacity: 1, offset: 0.16 },
+      { transform: 'translate3d(' + dx + 'px,' + dy + 'px,0)', opacity: 1 }
+    ], { duration: 700, easing: 'cubic-bezier(.32,0,.14,1)', fill: 'forwards' });
+
+    setTimeout(function(){
+      archery.classList.add('struck');
+      spawnSparks();
+      arrowEl.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, fill: 'forwards' });
+      setTimeout(function(){ archery.classList.add('shot'); }, 250);
+    }, 655);
+  }
+
+  if (bowBtn) bowBtn.addEventListener('click', fire);
+  if (archery && 'IntersectionObserver' in window && !reduce) {
+    var io2 = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if (e.isIntersecting) {
+          io2.disconnect();
+          setTimeout(fire, 2400);
+        }
+      });
+    }, { threshold: 0.55 });
+    io2.observe(archery);
+  }
+
+  /* ---------- 鼠标暖光 ---------- */
+  var glow = doc.getElementById('cursorGlow');
+  var fine = window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  if (glow && !reduce && fine) {
+    var gx = window.innerWidth / 2, gy = window.innerHeight / 2, tx = gx, ty = gy, gOn = false;
+    window.addEventListener('mousemove', function(e){
+      tx = e.clientX; ty = e.clientY;
+      if (!gOn) { gOn = true; gx = tx; gy = ty; glow.classList.add('on'); }
+    }, { passive: true });
+    (function loopGlow(){
+      gx += (tx - gx) * 0.11;
+      gy += (ty - gy) * 0.11;
+      glow.style.transform = 'translate3d(' + gx + 'px,' + gy + 'px,0) translate(-50%,-50%)';
+      window.requestAnimationFrame(loopGlow);
+    })();
+  }
+
+  /* ---------- 封面视差 ---------- */
+  var coverFig = doc.querySelector('.cover-figure');
+  if (coverFig && !reduce) {
+    window.addEventListener('scroll', function(){
+      var s0 = window.pageYOffset || doc.documentElement.scrollTop;
+      if (s0 < window.innerHeight * 1.3) {
+        coverFig.style.transform = 'translate3d(0,' + (s0 * 0.055).toFixed(1) + 'px,0)';
+      }
+    }, { passive: true });
   }
 
   /* ---------- 微尘 ---------- */
