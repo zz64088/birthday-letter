@@ -2,12 +2,19 @@
 
 二〇二六年十二月十二日，一封写给他的生日信。
 
-一个单文件静态网页，没有构建步骤、没有外部依赖（字体与照片走公开 CDN）。
+单文件静态网页，无构建步骤、无框架依赖。
+
+## 线上地址
+
+**https://birthday-letter-25na.onrender.com**
+
+托管在 Render Static Site（免费版），推送到 `main` 自动重新部署。
 
 ## 结构
 
 ```
-site/index.html   页面本体（HTML + 内联 CSS + 原生 JS）
+site/index.html            页面本体（HTML + 内联 CSS + 原生 JS）
+.github/workflows/pages.yml GitHub Pages 工作流（备用，需在仓库 Settings → Pages 启用）
 ```
 
 ## 内容
@@ -25,6 +32,7 @@ site/index.html   页面本体（HTML + 内联 CSS + 原生 JS）
 
 ## 部署
 
-Cloudflare Pages 直接上传 `site` 目录；或在 Pages 里连接本仓库，构建输出目录填 `site`。
+- **Render**：New → Static Site → 选本仓库 → Branch `main`、Build Command 留空、Publish Directory `site`。
+- **GitHub Pages**：仓库 Settings → Pages → Source 选 GitHub Actions，工作流会自动部署到 `zz64088.github.io/birthday-letter/`。
 
 > 页面已加 `noindex`，不会被搜索引擎收录。
